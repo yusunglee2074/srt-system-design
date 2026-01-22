@@ -35,14 +35,19 @@
 - POST /bookings/lock -> Booking
 header: JWT
 body: {
-    seatId
+    seat_id
 }
 - POST /bookings/confirm -> Booking
 body: {
-    seatId,
-    pgDetails
+    seat_id,
+    pg_confirm_key 
 }
 - DELETE /bookings/{id} (예매 취소)
 
 
 ## 3. 상세 설계
+![Final Answer](public/srt-answer.png)
+### Schedule과 Seat은 언제 만들어지는가
+2개월 후의 것들을 Cron을 통해 만들어 집니다.
+
+
